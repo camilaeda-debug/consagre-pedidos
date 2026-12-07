@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consagre · Faça seu pedido</title>
+<meta name="description" content="Camisetas femininas Consagre. Escolha estampa, cor e tamanho e faça seu pedido pelo WhatsApp.">
+<link rel="icon" href="img/consagre-icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --cafe:#3A2A20; --off:#F4EFE6; --ouro:#B08D57; --suave:#7A6A5E; --areia:#D9CBB8; --branco:#FBF8F3; }
+  * { box-sizing:border-box; margin:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:var(--off); color:var(--cafe); font:16px/1.5 Jost, -apple-system, sans-serif; padding-bottom:84px; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  .serif { font-family:"Bodoni Moda", serif; font-weight:400; }
+
+  .topo { text-align:center; padding:28px 20px 18px; border-bottom:1px solid var(--areia); }
+  .topo img { height:18px; }
+  .topo p { margin-top:10px; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--suave); }
+  .intro { max-width:1100px; margin:0 auto; padding:28px 20px 6px; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+  .intro h1 { font-size:30px; line-height:1.1; }
+  .intro .preco-geral { font-size:14px; color:var(--suave); }
+  .intro .preco-geral s { margin-right:4px; }
+  .intro .preco-geral strong { color:var(--cafe); font-weight:500; }
+
+  .grade { max-width:1100px; margin:0 auto; padding:18px 20px 30px; display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:26px 18px; }
+  .card { background:none; border:0; text-align:left; padding:0; }
+  .card .foto { aspect-ratio:3/4; background:var(--branco); border-radius:3px; overflow:hidden; }
+  .card img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+  .card:hover img { transform:scale(1.03); }
+  .card h2 { font-size:19px; margin-top:10px; }
+  .card .ref { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ouro); }
+  .card .linha { display:flex; justify-content:space-between; align-items:center; margin-top:6px; }
+  .bolas { display:flex; gap:6px; }
+  .bolas i { width:14px; height:14px; border-radius:50%; border:1px solid #B9AA98; display:block; }
+  .card .valor { font-size:14px; }
+
+  /* janela da estampa */
+  dialog { border:0; padding:0; max-width:920px; width:calc(100% - 24px); max-height:calc(100% - 24px); border-radius:4px; background:var(--off); color:var(--cafe); }
+  dialog::backdrop { background:rgba(58,42,32,.55); }
+  .det { display:grid; grid-template-columns:1fr 1fr; position:relative; }
+  .det .foto { background:var(--branco); }
+  .det .foto img { width:100%; height:100%; max-height:calc(100vh - 24px); object-fit:cover; display:block; }
+  .det .info { padding:28px 26px; display:flex; flex-direction:column; gap:16px; }
+  .fechar { position:absolute; top:10px; right:10px; width:38px; height:38px; border:0; border-radius:50%; background:rgba(244,239,230,.92); font-size:24px; line-height:1; color:var(--cafe); z-index:2; }
+  .det h2 { font-size:28px; line-height:1.1; padding-right:30px; }
+  .det blockquote { font-family:"Bodoni Moda", serif; font-size:14.5px; line-height:1.55; }
+  .det cite { display:block; font-style:normal; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--ouro); margin-top:6px; }
+  .rot { font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--suave); margin-bottom:8px; }
+  .rot span { text-transform:none; letter-spacing:0; color:var(--cafe); font-size:14px; margin-left:4px; }
+  .opcoes { display:flex; gap:8px; flex-wrap:wrap; }
+  .cor { width:36px; height:36px; border-radius:50%; border:1px solid #B9AA98; padding:0; }
+  .cor[aria-pressed="true"] { box-shadow:0 0 0 2px var(--off), 0 0 0 3.5px var(--cafe); }
+  .tam { min-width:52px; height:42px; border:1px solid #B9AA98; border-radius:3px; background:transparent; }
+  .tam[aria-pressed="true"] { background:var(--cafe); color:var(--off); border-color:var(--cafe); }
+  .qtd { display:inline-flex; align-items:center; border:1px solid #B9AA98; border-radius:3px; }
+  .qtd button { width:42px; height:42px; border:0; background:none; font-size:18px; }
+  .qtd output { min-width:28px; text-align:center; }
+  .principal { width:100%; height:50px; border:0; border-radius:3px; background:var(--cafe); color:var(--off); font-weight:500; letter-spacing:.04em; }
+  .principal:disabled { opacity:.45; cursor:default; }
+  .det .valor { font-size:15px; }
+  .det .valor s { color:var(--suave); margin-right:6px; }
+  .det .valor strong { font-family:"Bodoni Moda", serif; font-weight:400; font-size:24px; }
+  .aviso { font-size:13px; color:#9a3b2b; min-height:1em; }
+
+  /* barra da sacola */
+  .barra { position:fixed; left:0; right:0; bottom:0; background:var(--cafe); color:var(--off); padding:12px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; transform:translateY(110%); transition:transform .25s; z-index:5; }
+  .barra.ativa { transform:none; }
+  .barra button { background:var(--ouro); color:var(--cafe); border:0; border-radius:3px; height:44px; padding:0 20px; font-weight:500; }
+
+  /* sacola */
+  .sacola .corpo { padding:26px 24px; position:relative; }
+  .sacola h2 { font-size:26px; margin-bottom:14px; }
+  .item { display:grid; grid-template-columns:64px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--areia); }
+  .item img { width:64px; height:80px; object-fit:cover; border-radius:2px; }
+  .item b { font-weight:500; display:block; }
+  .item small { color:var(--suave); }
+  .item .tirar { border:0; background:none; color:var(--suave); font-size:13px; text-decoration:underline; }
+  .total { display:flex; justify-content:space-between; padding:14px 0 4px; font-size:17px; }
+  .total strong { font-family:"Bodoni Moda", serif; font-weight:400; font-size:22px; }
+  form { display:grid; gap:12px; margin-top:16px; }
+  label.campo { display:grid; gap:4px; font-size:13px; color:var(--suave); }
+  label.campo input, label.campo select, label.campo textarea { border:1px solid #B9AA98; border-radius:3px; background:var(--branco); padding:11px 12px; font-size:16px; color:var(--cafe); }
+  .privacidade { font-size:12px; color:var(--suave); }
+  .feito { text-align:center; padding:34px 26px 30px; }
+  .feito img { width:110px; margin-bottom:16px; }
+  .feito h2 { font-size:28px; margin-bottom:10px; }
+  .feito p { color:var(--suave); margin-bottom:18px; }
+  .feito .principal { display:flex; align-items:center; justify-content:center; text-decoration:none; }
+
+  .rodape { text-align:center; padding:30px 20px 10px; font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--suave); }
+
+  @media (max-width:700px) {
+    .intro h1 { font-size:25px; }
+    .grade { grid-template-columns:1fr 1fr; gap:20px 12px; padding:14px 14px 30px; }
+    .card h2 { font-size:16px; }
+    .card .valor { font-size:13px; }
+    .det { grid-template-columns:1fr; }
+    .det .foto img { max-height:52vh; }
+    .det .info { padding:20px 18px 22px; }
+    .det h2 { font-size:24px; }
+  }
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="img/consagre-logo-cafe.svg" alt="Consagre">
+  <p>Deixe o mundo ver Deus em você</p>
+</header>
+
+<section class="intro">
+  <h1 class="serif">Escolha sua camiseta</h1>
+  <p class="preco-geral" id="precoGeral"></p>
+</section>
+
+<main class="grade" id="grade"></main>
+
+<p class="rodape">Consagre ao Senhor tudo o que você faz</p>
+
+<div class="barra" id="barra" aria-live="polite">
+  <span id="resumoBarra"></span>
+  <button type="button" id="abrirSacola">Ver sacola</button>
+</div>
+
+<dialog id="janela" aria-labelledby="detNome">
+  <div class="det">
+    <div class="foto"><img id="detFoto" alt=""></div>
+    <div class="info">
+      <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+      <div><p class="rot">Camiseta Feminina</p><h2 class="serif" id="detNome"></h2></div>
+      <blockquote><span id="detVerso"></span><cite id="detRef"></cite></blockquote>
+      <div><p class="rot">Cor <span id="detCorNome"></span></p><div class="opcoes" id="detCores"></div></div>
+      <div><p class="rot">Tamanho</p><div class="opcoes" id="detTams"></div></div>
+      <div><p class="rot">Quantidade</p>
+        <div class="qtd"><button type="button" id="menos" aria-label="Menos uma">−</button><output id="detQtd">1</output><button type="button" id="mais" aria-label="Mais uma">+</button></div></div>
+      <p class="valor" id="detValor"></p>
+      <p class="aviso" id="detAviso"></p>
+      <button class="principal" type="button" id="adicionar">Adicionar à sacola</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="sacola" class="sacola" aria-labelledby="sacolaTitulo">
+  <div class="corpo" id="sacolaCorpo">
+    <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    <h2 class="serif" id="sacolaTitulo">Sua sacola</h2>
+    <div id="itens"></div>
+    <div class="total"><span>Total</span><strong id="total"></strong></div>
+    <form id="form" novalidate>
+      <label class="campo">Seu nome<input name="nome" autocomplete="name" required maxlength="80"></label>
+      <label class="campo">Seu WhatsApp (com DDD)<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="(11) 99999-8888"></label>
+      <label class="campo">Como prefere receber
+        <select name="entrega"><option>Combinar entrega</option><option>Retirar pessoalmente</option><option>Envio pelos Correios</option></select></label>
+      <label class="campo">Observações (opcional)<textarea name="obs" rows="2" maxlength="300"></textarea></label>
+      <p class="aviso" id="formAviso"></p>
+      <button class="principal" type="submit" id="enviar">Finalizar pedido</button>
+      <p class="privacidade">Seu nome e telefone ficam só com a Consagre, para combinar a entrega e o pagamento.</p>
+    </form>
+  </div>
+  <div class="feito" id="feito" hidden>
+    <img src="img/consagre-selo-ouro.svg" alt="">
+    <h2 class="serif">Pedido recebido!</h2>
+    <p id="feitoTexto"></p>
+    <a class="principal" id="feitoWhats" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="dados.js"></script>
+<script>
+(() => {
+  const D = window.CONSAGRE, C = window.CONFIG || {};
+  const $ = id => document.getElementById(id);
+  const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const tom = nome => D.cores.find(c => c.nome === nome).tom;
+  const sku = (e, cor, tam) => D.modelo.codigo + e.codigo + D.cores.find(c => c.nome === cor).sku + D.tamanhos.find(t => t.nome === tam).sku;
+
+  let sacola = [];
+  try { sacola = JSON.parse(localStorage.getItem("consagre-sacola") || "[]"); } catch { sacola = []; }
+  const salvar = () => { try { localStorage.setItem("consagre-sacola", JSON.stringify(sacola)); } catch {} };
+
+  $("precoGeral").innerHTML = `Todas as camisetas: <s>${brl(D.precoCheio)}</s> <strong>${brl(D.preco)}</strong> no lançamento`;
+
+  // vitrine
+  $("grade").innerHTML = D.estampas.map((e, i) => `
+    <button class="card" type="button" data-i="${i}">
+      <div class="foto"><img loading="lazy" src="${e.fotos[e.principal]}" alt="${esc(e.nome)}, camiseta ${esc(e.principal.toLowerCase())}"></div>
+      <h2 class="serif">${esc(e.nome)}</h2>
+      <p class="ref">${esc(e.ref)}</p>
+      <div class="linha"><span class="bolas">${D.cores.map(c => `<i style="background:${c.tom}" title="${c.nome}"></i>`).join("")}</span><span class="valor">${brl(D.preco)}</span></div>
+    </button>`).join("");
+  $("grade").addEventListener("click", ev => { const b = ev.target.closest(".card"); if (b) abrir(+b.dataset.i); });
+
+  // janela da estampa
+  let atual = null, escolha = {};
+  function abrir(i) {
+    atual = D.estampas[i];
+    escolha = { cor: atual.principal, tam: null, qtd: 1 };
+    $("detNome").textContent = atual.nome;
+    $("detVerso").textContent = `“${atual.verso}”`;
+    $("detRef").textContent = atual.ref;
+    $("detCores").innerHTML = D.cores.map(c => `<button type="button" class="cor" data-cor="${c.nome}" style="background:${c.tom}" aria-label="${c.nome}"></button>`).join("");
+    $("detTams").innerHTML = D.tamanhos.map(t => `<button type="button" class="tam" data-tam="${t.nome}">${t.nome}</button>`).join("");
+    $("detValor").innerHTML = `<s>${brl(D.precoCheio)}</s><strong>${brl(D.preco)}</strong>`;
+    $("detAviso").textContent = "";
+    pintar();
+    $("janela").showModal();
+  }
+  function pintar() {
+    $("detFoto").src = atual.fotos[escolha.cor];
+    $("detFoto").alt = `${atual.nome}, camiseta ${escolha.cor.toLowerCase()}`;
+    $("detCorNome").textContent = escolha.cor;
+    $("detCores").querySelectorAll(".cor").forEach(b => b.setAttribute("aria-pressed", b.dataset.cor === escolha.cor));
+    $("detTams").querySelectorAll(".tam").forEach(b => b.setAttribute("aria-pressed", b.dataset.tam === escolha.tam));
+    $("detQtd").textContent = escolha.qtd;
+  }
+  $("detCores").addEventListener("click", ev => { const b = ev.target.closest(".cor"); if (b) { escolha.cor = b.dataset.cor; pintar(); } });
+  $("detTams").addEventListener("click", ev => { const b = ev.target.closest(".tam"); if (b) { escolha.tam = b.dataset.tam; $("detAviso").textContent = ""; pintar(); } });
+  $("menos").onclick = () => { escolha.qtd = Math.max(1, escolha.qtd - 1); pintar(); };
+  $("mais").onclick = () => { escolha.qtd = Math.min(20, escolha.qtd + 1); pintar(); };
+  $("adicionar").onclick = () => {
+    if (!escolha.tam) { $("detAviso").textContent = "Escolha o tamanho."; return; }
+    const s = sku(atual, escolha.cor, escolha.tam);
+    const ja = sacola.find(x => x.sku === s);
+    if (ja) ja.qtd = Math.min(20, ja.qtd + escolha.qtd);
+    else sacola.push({ sku: s, codigo: atual.codigo, estampa: atual.nome, cor: escolha.cor, tam: escolha.tam, qtd: escolha.qtd, foto: atual.fotos[escolha.cor] });
+    salvar(); atualizarBarra();
+    $("janela").close();
+  };
+
+  // sacola
+  const pecas = () => sacola.reduce((n, x) => n + x.qtd, 0);
+  function atualizarBarra() {
+    const n = pecas();
+    $("barra").classList.toggle("ativa", n > 0);
+    $("resumoBarra").textContent = `${n} ${n === 1 ? "peça" : "peças"} · ${brl(n * D.preco)}`;
+  }
+  function desenharSacola() {
+    $("itens").innerHTML = sacola.length ? sacola.map((x, i) => `
+      <div class="item"><img src="${x.foto}" alt="">
+        <div><b>${esc(x.estampa)}</b><small>${esc(x.cor)} · ${esc(x.tam)} · ${x.qtd} ${x.qtd === 1 ? "unidade" : "unidades"}</small></div>
+        <button type="button" class="tirar" data-i="${i}">Tirar</button></div>`).join("")
+      : `<p style="color:var(--suave)">Sua sacola está vazia.</p>`;
+    $("total").textContent = brl(pecas() * D.preco);
+    $("enviar").disabled = !sacola.length;
+  }
+  $("itens").addEventListener("click", ev => {
+    const b = ev.target.closest(".tirar"); if (!b) return;
+    sacola.splice(+b.dataset.i, 1); salvar(); atualizarBarra(); desenharSacola();
+  });
+  $("abrirSacola").onclick = () => { $("form").hidden = false; $("sacolaCorpo").hidden = false; $("feito").hidden = true; desenharSacola(); $("sacola").showModal(); };
+
+  document.querySelectorAll("[data-fechar]").forEach(b => b.onclick = () => b.closest("dialog").close());
+  document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", ev => { if (ev.target === d) d.close(); }));
+
+  // finalizar
+  function mensagem(id, f) {
+    const linhas = sacola.map(x => `• ${x.qtd}x ${x.estampa} · ${x.cor} · ${x.tam}`);
+    return [`Olá! Quero fazer um pedido na Consagre (${id}):`, ...linhas,
+      `Total: ${brl(pecas() * D.preco)}`, `Nome: ${f.nome}`, `Entrega: ${f.entrega}`, f.obs ? `Obs.: ${f.obs}` : ""].filter(Boolean).join("\n");
+  }
+  $("form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const f = Object.fromEntries(new FormData(ev.target).entries());
+    f.nome = f.nome.trim(); f.telefone = f.telefone.trim(); f.obs = (f.obs || "").trim();
+    if (!f.nome || f.telefone.replace(/\D/g, "").length < 10) { $("formAviso").textContent = "Preencha seu nome e seu WhatsApp com DDD."; return; }
+    $("formAviso").textContent = "";
+    $("enviar").disabled = true; $("enviar").textContent = "Enviando…";
+    const agora = new Date();
+    const id = "CSG-" + agora.toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const pedido = { id, ...f, total: Math.round(pecas() * D.preco * 100) / 100, preco: D.preco,
+      itens: sacola.map(x => ({ sku: x.sku, estampa: x.estampa, cor: x.cor, tam: x.tam, qtd: x.qtd })) };
+    let gravou = false;
+    if (C.planilha) {
+      try {
+        await fetch(C.planilha, { method: "POST", mode: "no-cors", body: new URLSearchParams({ pedido: JSON.stringify(pedido) }) });
+        gravou = true;
+      } catch { gravou = false; }
+    }
+    const texto = mensagem(id, f);
+    const link = C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(texto)}` : "";
+    sacola = []; salvar(); atualizarBarra();
+    $("sacolaCorpo").hidden = true; $("feito").hidden = false;
+    $("enviar").disabled = false; $("enviar").textContent = "Finalizar pedido";
+    $("feitoTexto").textContent = (gravou ? `Seu pedido ${id} foi registrado. ` : `Anote seu pedido: ${id}. `) +
+      (link ? "Agora é só enviar a mensagem no WhatsApp para combinarmos pagamento e entrega." : "Vamos falar com você pelo WhatsApp para combinar pagamento e entrega.");
+    if (link) { $("feitoWhats").href = link; $("feitoWhats").hidden = false; } else { $("feitoWhats").hidden = true; }
+  });
+
+  atualizarBarra();
+})();
+</script>
+</body>
+</html>
