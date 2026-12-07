@@ -43,6 +43,18 @@ window.CONSAGRE = {
  ],
  "estampas": [
   {
+   "codigo": "OLEIRO",
+   "nome": "Barro nas Mãos do Oleiro",
+   "ref": "Jeremias 18:6",
+   "verso": "Não poderei eu fazer de vós como fez este oleiro, ó casa de Israel? — diz o SENHOR; eis que, como o barro na mão do oleiro, assim sois vós na minha mão, ó casa de Israel.",
+   "principal": "Off-white",
+   "fotos": {
+    "Off-white": "img/oleiro-offwhite.jpg",
+    "Preto": "img/oleiro-preto.jpg",
+    "Marrom": "img/oleiro-marrom.jpg"
+   }
+  },
+  {
    "codigo": "LIRIOS",
    "nome": "Lírios do Campo",
    "ref": "Mateus 6:28-29",
@@ -55,15 +67,51 @@ window.CONSAGRE = {
    }
   },
   {
-   "codigo": "OLIVEI",
-   "nome": "Oliveira Verdejante",
-   "ref": "Salmos 52:8",
-   "verso": "Quanto a mim, porém, sou como a oliveira verdejante, na Casa de Deus; confio na misericórdia de Deus para todo o sempre.",
+   "codigo": "PRESEN",
+   "nome": "Tua Presença",
+   "ref": "Êxodo 33:15",
+   "verso": "Se a Tua presença não for comigo, não me deixes sair daqui.",
    "principal": "Marrom",
    "fotos": {
-    "Off-white": "img/olivei-offwhite.jpg",
-    "Preto": "img/olivei-preto.jpg",
-    "Marrom": "img/olivei-marrom.jpg"
+    "Off-white": "img/presen-offwhite.jpg",
+    "Preto": "img/presen-preto.jpg",
+    "Marrom": "img/presen-marrom.jpg"
+   }
+  },
+  {
+   "codigo": "TUPORE",
+   "nome": "Tu, Porém",
+   "ref": "2 Timóteo 3:14",
+   "verso": "Tu, porém, permanece naquilo que aprendeste e de que foste inteirado, sabendo de quem o tens aprendido.",
+   "principal": "Off-white",
+   "fotos": {
+    "Off-white": "img/tupore-offwhite.jpg",
+    "Preto": "img/tupore-preto.jpg",
+    "Marrom": "img/tupore-marrom.jpg"
+   }
+  },
+  {
+   "codigo": "MISERI",
+   "nome": "Misericórdias",
+   "ref": "Lamentações 3:22-23",
+   "verso": "As misericórdias do Senhor são a causa de não sermos consumidos, porque as suas misericórdias não têm fim; renovam-se cada manhã. Grande é a tua fidelidade.",
+   "principal": "Preto",
+   "fotos": {
+    "Off-white": "img/miseri-offwhite.jpg",
+    "Preto": "img/miseri-preto.jpg",
+    "Marrom": "img/miseri-marrom.jpg"
+   }
+  },
+  {
+   "codigo": "SECRET",
+   "nome": "Secreto",
+   "ref": "Mateus 6:6",
+   "verso": "Mas, quando você orar, vá para o seu quarto, feche a porta e ore ao seu Pai, que está em secreto. Então, o seu Pai, que vê em secreto, o recompensará.",
+   "principal": "Marrom",
+   "fotos": {
+    "Off-white": "img/secret-offwhite.jpg",
+    "Preto": "img/secret-preto.jpg",
+    "Marrom": "img/secret-marrom.jpg"
    }
   },
   {
@@ -91,15 +139,15 @@ window.CONSAGRE = {
    }
   },
   {
-   "codigo": "MISERI",
-   "nome": "Misericórdias",
-   "ref": "Lamentações 3:22-23",
-   "verso": "As misericórdias do Senhor são a causa de não sermos consumidos, porque as suas misericórdias não têm fim; renovam-se cada manhã. Grande é a tua fidelidade.",
-   "principal": "Preto",
+   "codigo": "OLIVEI",
+   "nome": "Oliveira Verdejante",
+   "ref": "Salmos 52:8",
+   "verso": "Quanto a mim, porém, sou como a oliveira verdejante, na Casa de Deus; confio na misericórdia de Deus para todo o sempre.",
+   "principal": "Marrom",
    "fotos": {
-    "Off-white": "img/miseri-offwhite.jpg",
-    "Preto": "img/miseri-preto.jpg",
-    "Marrom": "img/miseri-marrom.jpg"
+    "Off-white": "img/olivei-offwhite.jpg",
+    "Preto": "img/olivei-preto.jpg",
+    "Marrom": "img/olivei-marrom.jpg"
    }
   },
   {
@@ -112,54 +160,6 @@ window.CONSAGRE = {
     "Off-white": "img/kingdo-offwhite.jpg",
     "Preto": "img/kingdo-preto.jpg",
     "Marrom": "img/kingdo-marrom.jpg"
-   }
-  },
-  {
-   "codigo": "SECRET",
-   "nome": "Secreto",
-   "ref": "Mateus 6:6",
-   "verso": "Mas, quando você orar, vá para o seu quarto, feche a porta e ore ao seu Pai, que está em secreto. Então, o seu Pai, que vê em secreto, o recompensará.",
-   "principal": "Marrom",
-   "fotos": {
-    "Off-white": "img/secret-offwhite.jpg",
-    "Preto": "img/secret-preto.jpg",
-    "Marrom": "img/secret-marrom.jpg"
-   }
-  },
-  {
-   "codigo": "OLEIRO",
-   "nome": "Barro nas Mãos do Oleiro",
-   "ref": "Jeremias 18:6",
-   "verso": "Não poderei eu fazer de vós como fez este oleiro, ó casa de Israel? — diz o SENHOR; eis que, como o barro na mão do oleiro, assim sois vós na minha mão, ó casa de Israel.",
-   "principal": "Off-white",
-   "fotos": {
-    "Off-white": "img/oleiro-offwhite.jpg",
-    "Preto": "img/oleiro-preto.jpg",
-    "Marrom": "img/oleiro-marrom.jpg"
-   }
-  },
-  {
-   "codigo": "PRESEN",
-   "nome": "Tua Presença",
-   "ref": "Êxodo 33:15",
-   "verso": "Se a Tua presença não for comigo, não me deixes sair daqui.",
-   "principal": "Marrom",
-   "fotos": {
-    "Off-white": "img/presen-offwhite.jpg",
-    "Preto": "img/presen-preto.jpg",
-    "Marrom": "img/presen-marrom.jpg"
-   }
-  },
-  {
-   "codigo": "TUPORE",
-   "nome": "Tu, Porém",
-   "ref": "2 Timóteo 3:14",
-   "verso": "Tu, porém, permanece naquilo que aprendeste e de que foste inteirado, sabendo de quem o tens aprendido.",
-   "principal": "Off-white",
-   "fotos": {
-    "Off-white": "img/tupore-offwhite.jpg",
-    "Preto": "img/tupore-preto.jpg",
-    "Marrom": "img/tupore-marrom.jpg"
    }
   }
  ]
